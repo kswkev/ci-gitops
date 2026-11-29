@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Resources shared by every environment (the seven apps), with no namespace: each overlay in
+# ../overlays sets its own.
+resources:
+  - alice/deployment.yaml
+  - alice/service.yaml
+  - bill/deployment.yaml
+  - bill/service.yaml
+  - jim/deployment.yaml
+  - jim/service.yaml
+  - salutation/deployment.yaml
+  - salutation/service.yaml
+  - susan/deployment.yaml
+  - susan/service.yaml
+  - util/deployment.yaml
+  - util/service.yaml
+  - web/deployment.yaml
+  - web/service.yaml
+  - web/ingress.yaml

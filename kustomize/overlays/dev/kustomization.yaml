@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# dev environment, for initial testing on the local minikube cluster.
+# Every resource, including those from the base, is placed in the dev namespace.
+namespace: dev
+
+resources:
+  - namespace.yaml
+  - ../../base
+
+# Version of each app deployed to dev
+images:
+  - name: alice
+    newTag: 1.0.0-SNAPSHOT
+  - name: bill
+    newTag: 1.0.0-SNAPSHOT
+  - name: jim
+    newTag: 1.0.0-SNAPSHOT
+  - name: salutation
+    newTag: 1.0.0-SNAPSHOT
+  - name: susan
+    newTag: 1.0.0-SNAPSHOT
+  - name: util
+    newTag: 1.0.0-SNAPSHOT
+  - name: web
+    newTag: 1.0.0-SNAPSHOT

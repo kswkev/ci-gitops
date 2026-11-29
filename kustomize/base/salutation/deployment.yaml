@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: salutation
+  labels:
+    app: salutation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: salutation
+  template:
+    metadata:
+      labels:
+        app: salutation
+    spec:
+      containers:
+        - name: salutation
+          # Version set by each overlay's images list
+          image: salutation
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          # Spring Boot Actuator health groups; startupProbe gives the JVM up to 60s to start
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 5
